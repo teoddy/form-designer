@@ -14,4 +14,5 @@ export interface FormField {
   color: string;
   background: string;
   textAlign: "left" | "center" | "right";
+  wrap?: boolean;
 }

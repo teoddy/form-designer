@@ -1,17 +1,22 @@
 // FinalForm.tsx
-import React, { forwardRef } from "react";
+import { forwardRef } from "react";
+import type { FormField } from "./types";
 
-const FinalForm = forwardRef<HTMLDivElement, { layout: any[]; data: any }>(
+interface FinalFormProps {
+  layout: FormField[];
+  data: Record<string, string>;
+}
+
+const FinalForm = forwardRef<HTMLDivElement, FinalFormProps>(
   ({ layout = [], data = {} }, ref) => {
-    const getDataForField = (f: any) => {
-      const key = (f.value ?? f.label ?? "").toString().toLowerCase().replace(/\s+/g, "_");
-      console.log(data, key)
+    const getDataForField = (f: FormField) => {
+      const key = (f.label ?? "").toString().toLowerCase().replace(/\s+/g, "_");
       return data[key] ?? "";
     };
 
     return (
       <div ref={ref} style={{ position: "relative", width: "210mm", height: "297mm" }}>
-        {layout.map((f: any) => (
+        {layout.map((f) => (
           <div
             key={f.id}
             style={{
@@ -30,7 +35,7 @@ const FinalForm = forwardRef<HTMLDivElement, { layout: any[]; data: any }>(
               alignItems: "center",
               justifyContent: f.textAlign === "center" ? "center" : f.textAlign === "right" ? "flex-end" : "flex-start",
               overflow: "hidden",
-              whiteSpace: "nowrap",
+              whiteSpace: f.wrap ? "normal" : "nowrap",
               pointerEvents: "none"
             }}
           >
