@@ -1,19 +1,18 @@
 import { useState, useRef } from "react";
-import * as ReactToPrintNS from "react-to-print";
-import type { ComponentType } from "react";
-import FieldPalette from "./pages/FieldPalette";
-import PropertyPalette from "./pages/PropertyPalette";
+import { useReactToPrint } from "react-to-print";
 import Designer from "./pages/Designer";
 import FinalForm from "./pages/FinalForm";
+import type { FormField } from "./pages/types";
 
 export default function App() {
-  const [fields, setFields] = useState<any[]>([]);
+  const [fields, setFields] = useState<FormField[]>([]);
   const [mode, setMode] = useState<"design" | "preview">("design");
   const [selected, setSelected] = useState<string | null>(null);
-  const printRef = useRef<any>(null);
+  const printRef = useRef<HTMLDivElement>(null);
 
-  // react-to-print might be emitted as a namespace with a default property depending on bundler interop.
-  const ReactToPrintComponent = ((ReactToPrintNS as any).default ?? ReactToPrintNS) as ComponentType<any> | undefined;
+  const handlePrint = useReactToPrint({
+    contentRef: printRef,
+  });
 
   // Example real data
   const data = {
@@ -28,9 +27,9 @@ export default function App() {
 
   const selectedField = fields.find(f => f.id === selected);
 
-  const updateSelected = (data: any) => {
+  const updateSelected = (data: Partial<FormField>) => {
     setFields(f =>
-      f.map(x => (x.id === selected ? { ...x, ...data } : x))
+      f.map(x => (x.id === selected ? { ...x, ...data } : x) as FormField)
     );
   };
 
@@ -73,10 +72,7 @@ export default function App() {
 
       {mode === "preview" && (
         <>
-          {/* <ReactToPrintComponent
-            trigger={() => <button>Export PDF</button>}
-            content={() => printRef.current}
-          /> */}
+          <button onClick={() => handlePrint()}>Export PDF</button>
 
           <div style={{ marginTop: 20 }}>
             <FinalForm ref={printRef} layout={fields} data={data} />

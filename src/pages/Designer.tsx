@@ -4,8 +4,18 @@ import { Rnd } from "react-rnd";
 import { v4 as uuid } from "uuid";
 import FieldPalette from "./FieldPalette"
 import PropertyPalette from "./PropertyPalette";
+import type { FormField } from "./types";
 
-export default function Designer({ fields, setFields, selected, setSelected, selectedField, updateSelected }: any) {
+interface DesignerProps {
+  fields: FormField[];
+  setFields: React.Dispatch<React.SetStateAction<FormField[]>>;
+  selected: string | null;
+  setSelected: React.Dispatch<React.SetStateAction<string | null>>;
+  selectedField: FormField | undefined;
+  updateSelected: (data: Partial<FormField>) => void;
+}
+
+export default function Designer({ fields, setFields, selected, setSelected, selectedField, updateSelected }: DesignerProps) {
   const canvasRef = useRef<HTMLDivElement | null>(null);
   const [contextMenu, setContextMenu] = useState<{
     visible: boolean;
@@ -41,14 +51,21 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
     setContextMenu({ visible: true, x, y, fieldId: id });
   };
 
-  const handleDelete = () => {
-    if (!contextMenu.fieldId) return;
-    setFields((prev: any) => prev.filter((x: any) => x.id !== contextMenu.fieldId));
-    if (setSelected) setSelected((s: any) => (s === contextMenu.fieldId ? null : s));
-    setContextMenu((prev) => ({ ...prev, visible: false, fieldId: null }));
+  const handleDelete = (id?: string | null) => {
+    const targetId = id || contextMenu.fieldId;
+    if (!targetId) return;
+
+    const fieldToDelete = fields.find((f) => f.id === targetId);
+    const label = fieldToDelete?.label || "this field";
+
+    if (window.confirm(`Are you sure you want to delete ${label}?`)) {
+      setFields((prev) => prev.filter((x) => x.id !== targetId));
+      if (setSelected) setSelected((s) => (s === targetId ? null : s));
+      setContextMenu((prev) => ({ ...prev, visible: false, fieldId: null }));
+    }
   };
-  const onAdd = (field: any) => {
-    setFields((prev: any) => [
+  const onAdd = (field: { key: string, label: string }) => {
+    setFields((prev) => [
       ...prev,
       {
         id: uuid(),
@@ -57,7 +74,13 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
         x: 100,
         y: 100,
         width: 200,
-        height: 30
+        height: 30,
+        fontSize: 14,
+        fontWeight: "normal",
+        fontStyle: "normal",
+        color: "#000000",
+        background: "transparent",
+        textAlign: "left"
       }
     ]);
   };
@@ -68,6 +91,7 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
       <PropertyPalette
         field={selectedField}
         update={updateSelected}
+        onDelete={() => handleDelete(selected)}
       />
 
       <div
@@ -81,24 +105,24 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
         }}
         ref={canvasRef}
         onMouseDown={(e) => {
-          if (e.target === canvasRef.current) setSelected && setSelected(null);
+          if (e.target === canvasRef.current) setSelected(null);
         }}
       >
-        {fields.map((f: any) => (
+        {fields.map((f) => (
           <Rnd
             key={f.id}
             size={{ width: f.width, height: f.height }}
             position={{ x: f.x, y: f.y }}
             onDragStop={(_e, d) =>
-              setFields((prev: any) =>
-                prev.map((x: any) =>
+              setFields((prev) =>
+                prev.map((x) =>
                   x.id === f.id ? { ...x, x: d.x, y: d.y } : x
                 )
               )
             }
             onResizeStop={(_e, _dir, ref, _delta, pos) =>
-              setFields((prev: any) =>
-                prev.map((x: any) =>
+              setFields((prev) =>
+                prev.map((x) =>
                   x.id === f.id
                     ? {
                       ...x,
@@ -114,7 +138,7 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
           >
             <div
               onContextMenu={(e) => handleContextMenu(e, f.id)}
-              onMouseDown={(e) => setSelected && setSelected(f.id)}
+              onMouseDown={() => setSelected && setSelected(f.id)}
               style={{
                 border: selected === f.id ? "2px solid blue" : "1px dashed #000",
                 fontSize: f.fontSize,
@@ -146,7 +170,7 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
             }}
             onContextMenu={(e) => e.preventDefault()}
           >
-            <div onClick={handleDelete} style={{ padding: 8, cursor: "pointer" }}>
+            <div onClick={() => handleDelete()} style={{ padding: 8, cursor: "pointer" }}>
               Delete
             </div>
           </div>

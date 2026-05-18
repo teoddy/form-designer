@@ -1,5 +1,5 @@
 // Toolbar.tsx
-export default function Toolbar({ addField }: any) {
+export default function Toolbar({ addField }: { addField: (type: string, label?: string) => void }) {
   return (
     <div>
       <div style={{ marginBottom: 8 }}>
