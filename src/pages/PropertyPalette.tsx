@@ -2,6 +2,8 @@
 export default function PropertyPalette({ field, update }: any) {
   if (!field) return <div style={{ width: "280px", padding: "10px"}}>No field selected</div>;
 
+  const idPrefix = `prop-${field.id}`;
+
   return (
     <div
       style={{
@@ -20,22 +22,25 @@ export default function PropertyPalette({ field, update }: any) {
           alignItems: "center"
         }}
       >
-        <label>Label</label>
+        <label htmlFor={`${idPrefix}-label`}>Label</label>
         <input
+          id={`${idPrefix}-label`}
           value={field.label}
           onChange={e => update({ label: e.target.value })}
           readOnly={true}
         />
 
-        <label>Font Size</label>
+        <label htmlFor={`${idPrefix}-fontSize`}>Font Size</label>
         <input
+          id={`${idPrefix}-fontSize`}
           type="number"
           value={field.fontSize}
           onChange={e => update({ fontSize: +e.target.value })}
         />
 
-        <label>Font Weight</label>
+        <label htmlFor={`${idPrefix}-fontWeight`}>Font Weight</label>
         <select
+          id={`${idPrefix}-fontWeight`}
           value={field.fontWeight}
           onChange={e => update({ fontWeight: e.target.value })}
         >
@@ -43,8 +48,9 @@ export default function PropertyPalette({ field, update }: any) {
           <option value="bold">Bold</option>
         </select>
 
-        <label>Font Style</label>
+        <label htmlFor={`${idPrefix}-fontStyle`}>Font Style</label>
         <select
+          id={`${idPrefix}-fontStyle`}
           value={field.fontStyle}
           onChange={e => update({ fontStyle: e.target.value })}
         >
@@ -52,22 +58,25 @@ export default function PropertyPalette({ field, update }: any) {
           <option value="italic">Italic</option>
         </select>
 
-        <label>Text Color</label>
+        <label htmlFor={`${idPrefix}-color`}>Text Color</label>
         <input
+          id={`${idPrefix}-color`}
           type="color"
           value={field.color}
           onChange={e => update({ color: e.target.value })}
         />
 
-        <label>Background</label>
+        <label htmlFor={`${idPrefix}-background`}>Background</label>
         <input
+          id={`${idPrefix}-background`}
           type="color"
           value={field.background}
           onChange={e => update({ background: e.target.value })}
         />
 
-        <label>Alignment</label>
+        <label htmlFor={`${idPrefix}-textAlign`}>Alignment</label>
         <select
+          id={`${idPrefix}-textAlign`}
           value={field.textAlign}
           onChange={e => update({ textAlign: e.target.value })}
         >
@@ -76,8 +85,9 @@ export default function PropertyPalette({ field, update }: any) {
           <option value="right">Right</option>
         </select>
 
-        <label>Wrap</label>
+        <label htmlFor={`${idPrefix}-wrap`}>Wrap</label>
         <select
+          id={`${idPrefix}-wrap`}
           value={field.wrap ? "wrap" : "no-wrap"}
           onChange={e => update({ wrap: e.target.value === "wrap" })}
         >
@@ -96,29 +106,33 @@ export default function PropertyPalette({ field, update }: any) {
         >
           Position
         </div>
-        <label>X</label>
+        <label htmlFor={`${idPrefix}-x`}>X</label>
         <input
+          id={`${idPrefix}-x`}
           type="number"
           value={field.x}
           onChange={e => update({ x: +e.target.value })}
         />
 
-        <label>Y</label>
+        <label htmlFor={`${idPrefix}-y`}>Y</label>
         <input
+          id={`${idPrefix}-y`}
           type="number"
           value={field.y}
           onChange={e => update({ y: +e.target.value })}
         />
 
-        <label>Width</label>
+        <label htmlFor={`${idPrefix}-width`}>Width</label>
         <input
+          id={`${idPrefix}-width`}
           type="number"
           value={field.width}
           onChange={e => update({ width: +e.target.value })}
         />
 
-        <label>Height</label>
+        <label htmlFor={`${idPrefix}-height`}>Height</label>
         <input
+          id={`${idPrefix}-height`}
           type="number"
           value={field.height}
           onChange={e => update({ height: +e.target.value })}
