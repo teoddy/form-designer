@@ -20,22 +20,25 @@ export default function PropertyPalette({ field, update }: any) {
           alignItems: "center"
         }}
       >
-        <label>Label</label>
+        <label htmlFor={`label-${field.id}`}>Label</label>
         <input
+          id={`label-${field.id}`}
           value={field.label}
           onChange={e => update({ label: e.target.value })}
           readOnly={true}
         />
 
-        <label>Font Size</label>
+        <label htmlFor={`font-size-${field.id}`}>Font Size</label>
         <input
+          id={`font-size-${field.id}`}
           type="number"
           value={field.fontSize}
           onChange={e => update({ fontSize: +e.target.value })}
         />
 
-        <label>Font Weight</label>
+        <label htmlFor={`font-weight-${field.id}`}>Font Weight</label>
         <select
+          id={`font-weight-${field.id}`}
           value={field.fontWeight}
           onChange={e => update({ fontWeight: e.target.value })}
         >
@@ -43,8 +46,9 @@ export default function PropertyPalette({ field, update }: any) {
           <option value="bold">Bold</option>
         </select>
 
-        <label>Font Style</label>
+        <label htmlFor={`font-style-${field.id}`}>Font Style</label>
         <select
+          id={`font-style-${field.id}`}
           value={field.fontStyle}
           onChange={e => update({ fontStyle: e.target.value })}
         >
@@ -52,22 +56,25 @@ export default function PropertyPalette({ field, update }: any) {
           <option value="italic">Italic</option>
         </select>
 
-        <label>Text Color</label>
+        <label htmlFor={`text-color-${field.id}`}>Text Color</label>
         <input
+          id={`text-color-${field.id}`}
           type="color"
           value={field.color}
           onChange={e => update({ color: e.target.value })}
         />
 
-        <label>Background</label>
+        <label htmlFor={`background-${field.id}`}>Background</label>
         <input
+          id={`background-${field.id}`}
           type="color"
           value={field.background}
           onChange={e => update({ background: e.target.value })}
         />
 
-        <label>Alignment</label>
+        <label htmlFor={`text-align-${field.id}`}>Alignment</label>
         <select
+          id={`text-align-${field.id}`}
           value={field.textAlign}
           onChange={e => update({ textAlign: e.target.value })}
         >
@@ -76,8 +83,9 @@ export default function PropertyPalette({ field, update }: any) {
           <option value="right">Right</option>
         </select>
 
-        <label>Wrap</label>
+        <label htmlFor={`wrap-${field.id}`}>Wrap</label>
         <select
+          id={`wrap-${field.id}`}
           value={field.wrap ? "wrap" : "no-wrap"}
           onChange={e => update({ wrap: e.target.value === "wrap" })}
         >
@@ -96,29 +104,34 @@ export default function PropertyPalette({ field, update }: any) {
         >
           Position
         </div>
-        <label>X</label>
+
+        <label htmlFor={`pos-x-${field.id}`}>X</label>
         <input
+          id={`pos-x-${field.id}`}
           type="number"
           value={field.x}
           onChange={e => update({ x: +e.target.value })}
         />
 
-        <label>Y</label>
+        <label htmlFor={`pos-y-${field.id}`}>Y</label>
         <input
+          id={`pos-y-${field.id}`}
           type="number"
           value={field.y}
           onChange={e => update({ y: +e.target.value })}
         />
 
-        <label>Width</label>
+        <label htmlFor={`width-${field.id}`}>Width</label>
         <input
+          id={`width-${field.id}`}
           type="number"
           value={field.width}
           onChange={e => update({ width: +e.target.value })}
         />
 
-        <label>Height</label>
+        <label htmlFor={`height-${field.id}`}>Height</label>
         <input
+          id={`height-${field.id}`}
           type="number"
           value={field.height}
           onChange={e => update({ height: +e.target.value })}
