@@ -43,6 +43,12 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
 
   const handleDelete = () => {
     if (!contextMenu.fieldId) return;
+    const fieldToDelete = fields.find((x: any) => x.id === contextMenu.fieldId);
+    const label = fieldToDelete ? fieldToDelete.label : "this field";
+    if (!window.confirm(`Are you sure you want to delete the "${label}" field?`)) {
+      setContextMenu((prev) => ({ ...prev, visible: false }));
+      return;
+    }
     setFields((prev: any) => prev.filter((x: any) => x.id !== contextMenu.fieldId));
     if (setSelected) setSelected((s: any) => (s === contextMenu.fieldId ? null : s));
     setContextMenu((prev) => ({ ...prev, visible: false, fieldId: null }));
@@ -81,7 +87,9 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
         }}
         ref={canvasRef}
         onMouseDown={(e) => {
-          if (e.target === canvasRef.current) setSelected && setSelected(null);
+          if (e.target === canvasRef.current && setSelected) {
+            setSelected(null);
+          }
         }}
       >
         {fields.map((f: any) => (
@@ -114,7 +122,9 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
           >
             <div
               onContextMenu={(e) => handleContextMenu(e, f.id)}
-              onMouseDown={(e) => setSelected && setSelected(f.id)}
+              onMouseDown={() => {
+                if (setSelected) setSelected(f.id);
+              }}
               style={{
                 border: selected === f.id ? "2px solid blue" : "1px dashed #000",
                 fontSize: f.fontSize,
