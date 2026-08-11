@@ -80,8 +80,8 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
           backgroundSize: "cover"
         }}
         ref={canvasRef}
-        onMouseDown={(e) => {
-          if (e.target === canvasRef.current) setSelected && setSelected(null);
+        onMouseDown={(evt) => {
+          if (evt.target === canvasRef.current) setSelected && setSelected(null);
         }}
       >
         {fields.map((f: any) => (
@@ -89,14 +89,16 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
             key={f.id}
             size={{ width: f.width, height: f.height }}
             position={{ x: f.x, y: f.y }}
-            onDragStop={(_e, d) =>
+            onDragStop={(evt, d) => {
+              evt.stopPropagation();
               setFields((prev: any) =>
                 prev.map((x: any) =>
                   x.id === f.id ? { ...x, x: d.x, y: d.y } : x
                 )
               )
-            }
-            onResizeStop={(_e, _dir, ref, _delta, pos) =>
+            }}
+            onResizeStop={(evt, _dir, ref, _delta, pos) => {
+              evt.stopPropagation();
               setFields((prev: any) =>
                 prev.map((x: any) =>
                   x.id === f.id
@@ -110,11 +112,14 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
                     : x
                 )
               )
-            }
+            }}
           >
             <div
               onContextMenu={(e) => handleContextMenu(e, f.id)}
-              onMouseDown={(e) => setSelected && setSelected(f.id)}
+              onMouseDown={(evt) => {
+                evt.stopPropagation();
+                setSelected && setSelected(f.id);
+              }}
               style={{
                 border: selected === f.id ? "2px solid blue" : "1px dashed #000",
                 fontSize: f.fontSize,
