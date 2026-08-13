@@ -1,8 +1,4 @@
 import { useState, useRef } from "react";
-import * as ReactToPrintNS from "react-to-print";
-import type { ComponentType } from "react";
-import FieldPalette from "./pages/FieldPalette";
-import PropertyPalette from "./pages/PropertyPalette";
 import Designer from "./pages/Designer";
 import FinalForm from "./pages/FinalForm";
 
@@ -11,9 +7,6 @@ export default function App() {
   const [mode, setMode] = useState<"design" | "preview">("design");
   const [selected, setSelected] = useState<string | null>(null);
   const printRef = useRef<any>(null);
-
-  // react-to-print might be emitted as a namespace with a default property depending on bundler interop.
-  const ReactToPrintComponent = ((ReactToPrintNS as any).default ?? ReactToPrintNS) as ComponentType<any> | undefined;
 
   // Example real data
   const data = {
@@ -56,7 +49,6 @@ export default function App() {
       </div>
 
       {mode === "design" && (
-
         <Designer
           fields={fields}
           setFields={setFields}
@@ -66,22 +58,11 @@ export default function App() {
           updateSelected={updateSelected}
         />
       )}
- 
-
-
-
 
       {mode === "preview" && (
-        <>
-          {/* <ReactToPrintComponent
-            trigger={() => <button>Export PDF</button>}
-            content={() => printRef.current}
-          /> */}
-
-          <div style={{ marginTop: 20 }}>
-            <FinalForm ref={printRef} layout={fields} data={data} />
-          </div>
-        </>
+        <div style={{ marginTop: 20 }}>
+          <FinalForm ref={printRef} layout={fields} data={data} />
+        </div>
       )}
     </div>
   );
