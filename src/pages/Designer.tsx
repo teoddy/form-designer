@@ -114,7 +114,7 @@ export default function Designer({ fields, setFields, selected, setSelected, sel
           >
             <div
               onContextMenu={(e) => handleContextMenu(e, f.id)}
-              onMouseDown={(e) => setSelected && setSelected(f.id)}
+              onMouseDown={() => setSelected && setSelected(f.id)}
               style={{
                 border: selected === f.id ? "2px solid blue" : "1px dashed #000",
                 fontSize: f.fontSize,
